@@ -1,0 +1,23 @@
+# Imposta il titolo del grafico e le etichette degli assi
+set title "ITER = 8" font ",14"
+set xlabel "x"
+set ylabel "y"
+
+# La funzione Modulo() nel tuo codice mappa i valori nell'intervallo [-0.5, 0.5]
+set xrange [-0.5:0.5]
+set yrange [-0.5:0.5]
+
+# Aggiunge una griglia di sfondo
+set grid
+
+# Rende il grafico quadrato (spesso preferibile per mappe che preservano l'area)
+set size square
+
+# Disegna i file di dati. 
+# Usiamo 'dots' (puntini) o 'points' perché le varietà sono insiemi di punti discreti.
+plot "orbita.dat" with dots linecolor rgb "blue" title "Stabile", \
+     "orbita2.dat" with dots linecolor rgb "red" title "Instabile"
+
+# Questo comando è fondamentale: impedisce a Gnuplot di chiudersi immediatamente 
+# dopo aver disegnato il grafico, mettendo in pausa il sistema.
+pause -1 "Premi INVIO in questa console per chiudere il grafico..."
